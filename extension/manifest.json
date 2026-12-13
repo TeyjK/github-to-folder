@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "GitHub → Folder",
+  "version": "1.0.0",
+  "description": "Clone a GitHub repository into a folder on your Mac in one click.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt2dtFg9aXCZ/b2BigX6KbYkwV8ztakIL6We8Q7jK+6L5yrUsCKpCiCioJTgvBsKpOa7PiE41zd8hTlbAp1IWPSzyjGsdU+u24OGCzVqOJTEO8P5Z0lwotn4zvHvG/4Jp1PaO1xFbmqM+36Y3/5OdG8dup5tFmqkOK8BFapIqI2ndheYy2FlpQi1WPEsav7iorO/5YiMNaATRZQr9TU2aUOI6BVam9ZBEtT5eTcPdqaHOfDD/oPg4zsvCay0bvaZScKBUifxdcKcCAq2juSBkwvXNmqnw2kxVfHZRyS9rqLlEkD5OUGdJxsZ8t+JwkZ0cm1imJYtBmGIz7LhYduia/QIDAQAB",
+  "permissions": ["nativeMessaging", "storage", "activeTab"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*"],
+      "js": ["shared.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Clone this repo to a folder",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "options_page": "options.html"
+}

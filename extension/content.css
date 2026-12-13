@@ -1,0 +1,73 @@
+#g2f-button-wrap {
+  position: relative;
+  display: inline-block;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  z-index: 100;
+}
+#g2f-button-wrap.g2f-inline { margin-left: 8px; vertical-align: middle; }
+#g2f-button-wrap.g2f-floating { position: fixed; right: 20px; bottom: 20px; z-index: 2147483000; }
+
+.g2f-trigger {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(31, 35, 40, 0.15);
+  background: #0969da;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.g2f-trigger:hover { background: #0860ca; }
+.g2f-floating .g2f-trigger { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); }
+
+#g2f-button-wrap .g2f-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  width: 380px;
+  background: #fff;
+  color: #1f2328;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(140, 149, 159, 0.3);
+}
+#g2f-button-wrap.g2f-floating .g2f-panel { top: auto; bottom: calc(100% + 6px); }
+
+/* Panel internals (also used by popup.html) */
+.g2f-panel { padding: 12px; box-sizing: border-box; text-align: left; }
+.g2f-title { margin-bottom: 10px; font-size: 14px; }
+.g2f-label { display: block; font-size: 12px; color: #59636e; margin-bottom: 4px; }
+.g2f-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  font: 13px ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #1f2328;
+  background: #f6f8fa;
+}
+.g2f-input:focus { outline: 2px solid #0969da; outline-offset: -1px; background: #fff; }
+.g2f-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+.g2f-btn {
+  padding: 5px 14px;
+  border-radius: 6px;
+  border: 1px solid #d0d7de;
+  background: #f6f8fa;
+  color: #1f2328;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.g2f-btn:disabled { opacity: 0.6; cursor: default; }
+.g2f-primary { background: #1f883d; border-color: rgba(31, 35, 40, 0.15); color: #fff; }
+.g2f-primary:hover:not(:disabled) { background: #1a7f37; }
+.g2f-link { padding: 0; border: none; background: none; color: #0969da; text-decoration: underline; }
+.g2f-status { margin-top: 10px; font-size: 12px; line-height: 1.4; word-break: break-all; }
+.g2f-busy { color: #59636e; }
+.g2f-ok { color: #1a7f37; }
+.g2f-err { color: #d1242f; }
